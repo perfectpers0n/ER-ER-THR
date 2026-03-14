@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>THR Lebaran</title>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#f6d365,#fda085);
+font-family:"Comic Sans MS",cursive;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+overflow:hidden;
+}
+
+.card{
+width:320px;
+height:220px;
+perspective:1000px;
+}
+
+.inner{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+transition:transform 1s;
+cursor:pointer;
+}
+
+.card.flip .inner{
+transform:rotateY(180deg);
+}
+
+.side{
+position:absolute;
+width:100%;
+height:100%;
+background:white;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+backface-visibility:hidden;
+padding:20px;
+text-align:center;
+}
+
+.back{
+transform:rotateY(180deg);
+background:#fff3cd;
+}
+
+.uang{
+font-size:32px;
+color:green;
+font-weight:bold;
+margin-top:5px;
+}
+
+.hint{
+font-size:12px;
+color:gray;
+margin-top:10px;
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+background:red;
+top:-10px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(720deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" onclick="buka()">
+<div class="inner">
+
+<div class="side front">
+<h2>Selamat Idul Fitri 🌙</h2>
+<p>Mohon maaf lahir dan batin</p>
+
+<div class="uang">Rp10.000</div>
+
+<div class="hint">balik kertas</div>
+</div>
+
+<div class="side back">
+<h1>TAPI BOONG 😝</h1>
+<p>maaf ya cuma prank</p>
+</div>
+
+</div>
+</div>
+
+<audio id="sound">
+<source src="https://www.soundjay.com/human/laugh-1.mp3">
+</audio>
+
+<script>
+
+function buka(){
+
+document.querySelector(".card").classList.add("flip")
+
+document.getElementById("sound").play()
+
+confetti()
+
+}
+
+function confetti(){
+
+for(let i=0;i<40;i++){
+
+let c=document.createElement("div")
+
+c.className="confetti"
+
+c.style.left=Math.random()*100+"vw"
+
+c.style.backgroundColor=
+"hsla("+Math.random()*360+",100%,50%,1)"
+
+document.body.appendChild(c)
+
+setTimeout(()=>{c.remove()},3000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
